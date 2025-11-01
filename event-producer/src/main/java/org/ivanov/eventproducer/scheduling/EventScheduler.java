@@ -21,7 +21,5 @@ public class EventScheduler {
                 .setDescription("description")
                 .build();
 
-        eventProducer.send(event);
-        System.out.println("Sent: " + event);
-    }
+        eventProducer.send(event);}
 }

@@ -3,11 +3,14 @@ package org.ivanov.eventconsumer.consumer;
 import org.ivanov.avro.Event;
 import org.ivanov.eventconsumer.model.EventEntity;
 import org.ivanov.eventconsumer.repository.EventRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
 @Component
 public class EventConsumer {
+    private static final Logger log = LoggerFactory.getLogger(EventConsumer.class);
 
     private final EventRepository repository;
 
@@ -21,7 +24,9 @@ public class EventConsumer {
         entity.setUid(event.getUid());
         entity.setSubject(event.getSubject());
         entity.setDescription(event.getDescription());
+
         repository.save(entity);
-        System.out.println("Saved: " + entity);
+
+        log.info("Saved: {}", entity);
     }
 }
