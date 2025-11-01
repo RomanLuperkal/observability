@@ -4,6 +4,7 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.ivanov.avro.Event;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
@@ -24,8 +25,17 @@ public class EventProducerImpl implements EventProducer {
 
     @Override
     public void send(Event event) {
-        kafkaTemplate.send(new ProducerRecord<>(topic, event.getUid(), event));
+        try {
+            MDC.put("uid", event.getUid());
+            MDC.put("subject", event.getSubject());
+            MDC.put("description", event.getDescription());
 
-        log.info("Sent: {}", event);
+            kafkaTemplate.send(new ProducerRecord<>(topic, event.getUid(), event));
+
+            log.info("Sent: {}", event);
+        } finally {
+            MDC.clear();
+        }
+
     }
 }
