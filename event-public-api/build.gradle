@@ -4,7 +4,7 @@ plugins {
     id 'io.spring.dependency-management' version "$springDependencyManagementVersion"
 
 }
-group = "net.proselyte"
+group = "org.ivanov"
 version = "$appVersion"
 sourceCompatibility = "21"
 
@@ -22,4 +22,7 @@ dependencies {
 
     implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation "net.logstash.logback:logstash-logback-encoder:$logstashVersion"
+
+    implementation "io.opentelemetry:opentelemetry-exporter-otlp"
+    implementation "io.opentelemetry.instrumentation:opentelemetry-spring-boot-starter:$opentelemetrySpringBootVersion"
 }

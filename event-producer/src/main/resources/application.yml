@@ -18,10 +18,19 @@ event:
     interval-ms: 1000  # Интервал генерации событий (1 сообщение в секунду)
 
 management:
+  server:
+    port: 8090
   endpoints:
     web:
       exposure:
         include: "*"
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+    otlp:
+      endpoint: http://alloy:4318
+      protocol: http/protobuf
 #  metrics:
 #    export:
 #      prometheus:
